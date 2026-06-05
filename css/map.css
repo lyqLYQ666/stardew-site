@@ -1,0 +1,876 @@
+/* =========================
+   地图页面基础样式
+   作用：设置页面背景、字体、整体颜色
+========================= */
+/* =========================
+   地图页面基础样式
+   作用：
+   1. 设置整个地图页面的字体和文字颜色
+   2. 把原来的黑色渐变背景换成自定义背景图
+   3. 用遮罩层压暗背景，让标题和地图内容更清楚
+========================= */
+/* =========================
+   地图页面统一尺寸变量
+   作用：
+   1. 控制地图宽度
+   2. 控制下方信息区域宽度
+   3. 保证地图和下面两个框左右对齐
+========================= */
+:root {
+    --map-content-width: 1080px;
+    --map-bottom-gap: 46px;
+    --map-help-card-width: 170px;
+}
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+    color: #fff7d6;
+
+    /* AI：这里替换地图页面背景图 */
+    background:
+      
+        url("../assets/images/map background.jpg");
+
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* =========================
+   顶部导航栏
+   作用：让 map.html 也有和首页类似的顶部菜单
+========================= */
+/* =========================
+   顶部导航栏
+========================= */
+.top-header {
+    position: relative;
+
+    height: 130px;
+
+    /* AI：允许人物超出顶部栏 */
+    overflow: visible;
+}
+
+
+/* 顶部背景图 */
+.top-header-bg {
+    position: absolute;
+    inset: 0;
+
+    /* AI：这里替换顶部背景图 */
+    background-image: url("../assets/images/footer-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.7);
+}
+
+/* 顶部内容 */
+.header-inner {
+    position: relative;
+    z-index: 2;
+
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 50px;
+}
+
+/* 左边 logo */
+.site-logo {
+    color: #ffca6c;
+    text-decoration: none;
+
+    font-size: 56px;
+    font-weight: 900;
+
+    text-shadow:
+        0 0 12px rgba(255, 206, 116, 0.8);
+
+    transition: transform 0.2s ease;
+}
+
+.site-logo:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   中间人物
+========================= */
+/* =========================
+   顶部人物
+========================= */
+.header-character {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    height: 100%;
+}
+
+/* =========================
+   顶部人物
+========================= */
+.header-character img {
+
+    /* AI：人物放大 */
+    height: 180px;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+    position: relative;
+
+    /* AI：向左移动 */
+    left: -350px;
+
+    /* AI：向下移动 */
+    top: 36px;
+
+    z-index: 5;
+
+    /* AI：阴影 */
+    filter:
+        drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
+}
+
+/* 右边导航 */
+.top-nav {
+    display: flex;
+    gap: 42px;
+}
+
+.top-nav a {
+    color: white;
+    text-decoration: none;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    transition: color 0.2s ease;
+}
+
+.top-nav a:hover {
+    color: #ffd56f;
+}
+
+.map-navbar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.map-logo {
+    color: #ffe680;
+    font-size: 30px;
+    font-weight: 900;
+    text-decoration: none;
+    text-shadow: 0 0 14px rgba(255, 230, 128, 0.6);
+}
+
+.map-nav-links {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.map-nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.map-nav-links a:hover,
+.map-nav-links a.active {
+    color: #ffe680;
+}
+
+/* =========================
+   页面主体
+========================= */
+/* =========================
+   页面主体
+   作用：
+   1. 页面整体居中
+   2. 减小左右留白
+   3. 给放大的地图留出空间
+========================= */
+.map-page {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    /* AI：左右从 24px 改成 12px，页面两边空白变小 */
+    padding: 36px 12px 90px;
+}
+
+/* =========================
+   页面标题区
+========================= */
+/* =========================
+   页面标题图片区域
+   作用：
+   1. 控制“孜然的味道农场”标题图片的位置
+   2. 让标题图片居中显示
+   3. 不再使用 h1 文字标题
+========================= */
+.map-title-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   地图标题图片
+   作用：
+   1. 控制标题图片大小
+   2. 保持图片原比例
+   3. 防止图片在小屏幕溢出
+========================= */
+.map-title-image {
+    display: inline-block;
+
+    /* AI：标题图片宽度，想变大或变小就改这里 */
+    width: min(420px, 86vw);
+    height: auto;
+
+    image-rendering: auto;
+
+    filter:
+        drop-shadow(0 4px 0 rgba(90, 45, 10, 0.35)) drop-shadow(0 0 10px rgba(255, 230, 128, 0.35));
+}
+
+/* =========================
+   旧标题文字隐藏
+   作用：
+   如果 HTML 里暂时还留着英文小标题或说明文字，
+   这里会把它们隐藏掉
+========================= */
+.map-small-title,
+.map-description {
+    display: none;
+}
+/* =========================
+   地图整体布局
+   作用：
+   1. 改成图片里的上下结构
+   2. 上方显示地图
+   3. 下方显示两个信息卡片
+========================= */
+.map-layout {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+}
+/* =========================
+   交互地图整块区域背景图
+   图片放在 assets/images/map-bg.jpg
+========================= */
+
+
+/* =========================
+   交互式地图外框
+   作用：
+   1. 地图变大
+   2. 地图比例不变
+   3. 和下面信息区域保持同宽
+========================= */
+.interactive-map {
+    position: relative;
+
+    /* AI：地图宽度跟统一变量走 */
+    width: min(var(--map-content-width), 100%);
+
+    border: 4px solid #b5651d;
+    border-radius: 0;
+
+    overflow: hidden;
+
+    background: #11152a;
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* =========================
+   地图图片
+   作用：
+   1. 宽度占满地图容器
+   2. 高度自动等比例
+========================= */
+.map-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* =========================
+   地图点位按钮
+   作用：
+   1. 显示可点击地点
+   2. left/top 控制位置
+   3. 使用半透明淡黄色，让地图背景可以透出来
+========================= */
+.map-hotspot {
+    position: absolute;
+
+    /* 点位大小，想变大就改这里 */
+    width: 12px;
+    height: 12px;
+
+    /* 让点位中心对准 left/top 的坐标 */
+    transform: translate(-50%, -50%);
+
+    /* AI：边框改成半透明白色，避免太刺眼 */
+    border: 2px solid rgba(255, 255, 255, 0.65);
+
+    border-radius: 50%;
+
+    /* AI：半透明淡黄色，最后一个数字越小越透明 */
+    background: rgba(255, 230, 120, 0.45);
+
+    cursor: pointer;
+
+    /* AI：阴影也改淡一点，让背景更容易透出来 */
+    box-shadow:
+        0 0 0 4px rgba(255, 230, 120, 0.16),
+        0 0 12px rgba(255, 230, 120, 0.45);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* =========================
+   点位内部小亮点
+   作用：
+   让点位中间有一点淡淡的亮光，同时保持半透明
+========================= */
+.map-hotspot::after {
+    content: "";
+    position: absolute;
+
+    /* 点位现在比较小，所以这里也要改小 */
+    inset: 3px;
+
+    border-radius: 50%;
+
+    /* AI：内部亮点也做成半透明 */
+    background: rgba(255, 250, 190, 0.55);
+}
+
+/* =========================
+   鼠标悬停点位效果
+   作用：
+   鼠标放上去时点位稍微变亮，但仍然保持半透明
+========================= */
+.map-hotspot:hover {
+    transform: translate(-50%, -50%) scale(1.35);
+
+    background: rgba(255, 235, 130, 0.72);
+
+    border-color: rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 0 0 6px rgba(255, 230, 120, 0.22),
+        0 0 18px rgba(255, 230, 120, 0.65);
+}
+/* =========================
+   临时点位预览
+   作用：
+   点击地图空白处后，显示你刚刚点击的位置
+========================= */
+.preview-hotspot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    transform: translate(-50%, -50%);
+    border: 3px dashed #ffffff;
+    border-radius: 50%;
+    background: rgba(99, 218, 255, 0.65);
+    box-shadow:
+        0 0 0 8px rgba(99, 218, 255, 0.18),
+        0 0 26px rgba(99, 218, 255, 0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+/* JS 会给它加 show，让临时点位显示 */
+.preview-hotspot.show {
+    opacity: 1;
+}
+
+/* =========================
+   坐标显示器
+   作用：
+   鼠标移动时显示当前 left/top
+========================= */
+.map-coordinate-panel {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 20;
+
+    padding: 11px 15px;
+    border: 2px solid rgba(255, 230, 128, 0.9);
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffe680;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+
+    pointer-events: none;
+}
+/* =========================
+   地图下方信息区域
+   作用：
+   1. 总宽度和地图一样
+   2. 左右两个框改成一样大
+   3. 两个框中间空隙不变
+   4. 不修改两个框的颜色
+========================= */
+.map-side-panel,
+.map-bottom-panel {
+    width: min(var(--map-content-width), 100%);
+
+    display: grid;
+
+    /* AI：左右两块改成一样大 */
+    grid-template-columns: 1fr 1fr;
+
+    gap: var(--map-bottom-gap);
+
+    align-items: stretch;
+}
+
+/* =========================
+   底部两个信息卡片
+   作用：
+   1. 保持原来的深蓝背景
+   2. 保持浅黄色边框
+   3. 保持黄色/米白色文字
+   4. 左右两个框高度统一，并减小到原来的三分之一左右
+========================= */
+.map-help-card,
+.map-info-card {
+    /* AI：左右两个框统一高度，约为原来三分之一 */
+    height: 190px;
+    min-height: 0;
+
+    border: 4px solid #ffe680;
+    border-radius: 30px;
+
+    background:
+        radial-gradient(circle at top left, rgba(255, 230, 128, 0.16), transparent 34%),
+        linear-gradient(145deg, #131947 0%, #090d27 100%);
+
+    box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.42),
+        inset 0 0 22px rgba(255, 230, 128, 0.05);
+
+    color: #fff3c2;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* =========================
+   左边说明卡片
+   作用：
+   1. 和右边信息卡片一样大
+   2. 文字居中
+   3. 保持原来的说明文字排版
+========================= */
+.map-help-card {
+    padding: 10px 18px;
+
+    text-align: left;
+}
+
+/* =========================
+   右边地点信息卡片
+   作用：
+   1. 和左边说明卡片一样大
+   2. 文字靠左
+   3. 不再使用 190px 高度，避免右边比左边高
+========================= */
+.map-info-card {
+    padding: 10px 28px;
+
+    text-align: left;
+}
+
+/* =========================
+   左边说明标题
+   作用：
+   点位怎么设置？
+========================= */
+.map-help-card h2 {
+    margin: 0 0 6px;
+
+    color: #ffe680;
+
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+/* =========================
+   右边地点标题
+   作用：
+   点击点位后显示地点名称
+========================= */
+.map-info-card h2 {
+    margin: 0 0 6px;
+
+    color: #ffe680;
+
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    text-shadow:
+        0 0 12px rgba(255, 230, 128, 0.24);
+}
+
+/* =========================
+   卡片正文
+   作用：
+   统一底部两个卡片的正文颜色和行距
+========================= */
+.map-help-card p,
+.map-info-card p {
+    margin: 0;
+
+    color: #fff3c2;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* =========================
+   右侧 Selected Location 标签
+   作用：
+   做成第一张弹窗里的 LOCATION 风格
+========================= */
+.info-label {
+    margin: 0 0 5px;
+
+    color: #fff7d6;
+
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   坐标代码示例
+   作用：
+   让左侧说明里的 style 坐标不要把卡片撑高
+========================= */
+.code-example {
+    margin: 3px 0;
+
+    color: #ffe680;
+
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.3;
+
+    word-break: break-all;
+}
+/* =========================
+   弹窗遮罩
+   作用：点击点位后出现
+========================= */
+.map-modal-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.68);
+}
+
+/* JS 会添加 show 类，让弹窗显示 */
+.map-modal-mask.show {
+    display: flex;
+}
+
+/* =========================
+   弹窗主体
+========================= */
+.map-modal-box {
+    position: relative;
+    width: min(520px, 92vw);
+    padding: 34px 30px;
+    border: 4px solid #ffe680;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 230, 128, 0.18), transparent 35%),
+        linear-gradient(to bottom, #11184a, #060819);
+    box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.55),
+        0 0 26px rgba(255, 230, 128, 0.25);
+}
+
+.map-modal-close {
+    position: absolute;
+    right: 16px;
+    top: 14px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffcf33;
+    color: #4a2608;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.modal-small-title {
+    margin: 0 0 8px;
+    color: #8fd8ff;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.map-modal-box h2 {
+    margin: 0 0 16px;
+    color: #ffe680;
+    font-size: 34px;
+}
+
+.map-modal-box p {
+    color: #fff3c2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* =========================
+   小屏幕适配
+========================= */
+/* =========================
+   平板 / 小屏幕适配
+   作用：
+   1. 页面左右间距缩小
+   2. 地图宽度自适应
+   3. 地图下方两个卡片改成上下排列
+========================= */
+@media (max-width: 960px) {
+    .map-page {
+        padding: 24px 18px 60px;
+    }
+
+    .interactive-map,
+    .map-bottom-panel {
+        width: 100%;
+    }
+
+    .map-bottom-panel {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .map-help-card,
+    .map-info-card {
+        min-height: auto;
+    }
+
+    .map-help-card {
+        text-align: center;
+    }
+
+    .map-info-card {
+        text-align: left;
+    }
+}
+
+/* =========================
+   手机屏幕适配
+   作用：
+   1. 手机上缩小页面间距
+   2. 标题图片 / 标题牌自适应
+   3. 点位变小
+   4. 底部卡片保持深蓝黄边风格
+========================= */
+@media (max-width: 600px) {
+    .map-page {
+        padding: 20px 12px 50px;
+    }
+
+    .map-title-section {
+        margin-bottom: 18px;
+    }
+
+    .map-title-section h1 {
+        padding: 7px 22px;
+        font-size: 22px;
+    }
+
+    .map-title-image {
+        width: min(340px, 90vw);
+    }
+
+    .interactive-map {
+        border-width: 3px;
+        border-radius: 14px;
+    }
+
+    .map-hotspot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .map-hotspot::after {
+        inset: 3px;
+    }
+
+    .map-coordinate-panel {
+        left: 8px;
+        bottom: 8px;
+
+        padding: 7px 10px;
+
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .map-bottom-panel {
+        width: 100%;
+
+        grid-template-columns: 1fr;
+        gap: 18px;
+
+        margin-top: 18px;
+    }
+
+    .map-help-card,
+    .map-info-card {
+        padding: 24px 22px;
+
+        min-height: auto;
+
+        border: 3px solid #ffe680;
+        border-radius: 24px;
+
+        background:
+            radial-gradient(circle at top left, rgba(255, 230, 128, 0.16), transparent 34%),
+            linear-gradient(145deg, #131947 0%, #090d27 100%);
+
+        box-shadow:
+            0 12px 26px rgba(0, 0, 0, 0.38),
+            inset 0 0 18px rgba(255, 230, 128, 0.05);
+
+        color: #fff3c2;
+    }
+
+    .map-help-card {
+        text-align: center;
+    }
+
+    .map-info-card {
+        text-align: left;
+    }
+
+    .map-help-card h2 {
+        margin: 0 0 12px;
+
+        color: #ffe680;
+
+        font-size: 19px;
+        font-weight: 900;
+        line-height: 1.35;
+    }
+
+    .map-info-card h2 {
+        margin: 0 0 10px;
+
+        color: #ffe680;
+
+        font-size: 25px;
+        font-weight: 900;
+        line-height: 1.25;
+
+        text-shadow: 0 0 10px rgba(255, 230, 128, 0.25);
+    }
+
+    .map-help-card p,
+    .map-info-card p {
+        margin: 0;
+
+        color: #fff3c2;
+
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.7;
+    }
+
+    .info-label {
+        margin: 0 0 9px;
+
+        color: #fff7d6;
+
+        font-size: 15px;
+        font-weight: 900;
+        line-height: 1.2;
+
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .code-example {
+        margin: 10px 0;
+        padding: 0;
+
+        background: transparent;
+        border: none;
+
+        color: #ffe680;
+
+        font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 900;
+        line-height: 1.5;
+
+        word-break: break-all;
+    }
+}

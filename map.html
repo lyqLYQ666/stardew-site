@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>星露谷交互地图</title>
+
+    <!-- =========================
+       CSS 引入区域
+       作用：引入基础样式和地图页面样式
+  ========================== -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/map.css" />
+</head>
+
+<body>
+<!-- =========================
+     顶部导航栏
+     作用：
+     和 home.html 顶部保持一模一样
+     不要改 class 名，否则样式会变
+========================= -->
+
+
+  <!-- =========================
+       顶部导航栏
+       所有页面共用
+  ========================= -->
+  <header class="top-header">
+
+    <!-- AI：这里替换顶部背景图 -->
+    <div class="top-header-bg"></div>
+
+    <div class="header-inner">
+
+      <!-- 左侧 logo -->
+      <a href="index.html" class="site-logo" id="returnOpening">
+        星露谷
+      </a>
+
+      <!-- 中间人物头像 -->
+      <div class="header-character">
+
+        <!-- AI：这里替换人物头像 -->
+        <img src="assets/images/character-top.png" alt="人物头像">
+      </div>
+
+      <!-- 右侧导航 -->
+      <nav class="top-nav">
+        <a href="index.html">首页</a>
+        <a href="player.html">玩家介绍</a>
+        <a href="map.html">交互地图</a>
+      </nav>
+
+    </div>
+  </header>
+
+    <!-- =========================
+       地图页面主体
+  ========================== -->
+    <main class="map-page">
+        <!-- =========================
+         页面标题区域
+         这里以后可以改标题和介绍文字
+    ========================== -->
+        <!-- =========================
+             页面标题区域
+             作用：
+             1. 显示地图页面标题
+             2. 新版型里做成图片中上方的标题牌
+             3. 这里不放大段说明文字，让页面更像游戏地图界面
+        ========================= -->
+        <section class="map-title-section">
+            <img src="assets/images/map-title.png" alt="孜然的味道农场" class="map-title-image">
+        </section>
+
+
+    <!-- =========================
+         地图主体区域
+         作用：
+         1. 上方显示交互地图
+         2. 下方显示点位设置说明和当前地点信息
+         3. 版型对应图片里的上下结构
+    ========================== -->
+    <section class="map-layout">
+
+            <!-- =========================
+           交互式地图区域
+           重点：
+           1. 地图图片放在 img 里面
+           2. 点位 button 放在地图图片后面
+           3. 点位位置通过 style="left: xx%; top: xx%;" 控制
+      ========================== -->
+            <div class="interactive-map" id="interactiveMap">
+                <!-- 地图图片
+             你的地图图片必须放在：
+             assets/images/map.jpg
+        -->
+                <img src="assets/images/map-main.png" alt="星露谷交互地图" class="map-image" />
+
+                
+                <!-- =========================
+                     点位 1：法师小屋
+                     作用：
+                     1. style 里面的 left 控制点位横向位置
+                     2. style 里面的 top 控制点位纵向位置
+                     3. data-title 控制点击后显示的地点标题
+                     4. data-text 控制点击后显示的地点介绍
+                     5. aria-label 给浏览器和辅助设备识别地点名称
+                ========================== -->
+                <button class="map-hotspot" style="left: 14.94%; top: 62.54%;" data-title="法师的小屋"
+                    data-text="法师是个怪人，最喜欢的是我平常最容易得到的石英。真是个怪人，在这个小镇没有亲人，只有一个神秘的女儿，但可以肯定不是ab。" aria-label="法师的小屋">
+                </button>
+
+
+                <!-- =========================
+             点位 2:农场主的工位
+        ========================== -->
+                <button class="map-hotspot" style="left: 37.98%; top: 42.41%;" data-title="农场主工位"
+                    data-text="农场主媒体凌晨睡下,6点起床的地方" aria-label="农场主的工位">
+                </button>
+
+                <!-- =========================
+             点位 3：玛尼的农场
+        ========================== -->
+                <button class="map-hotspot" style="left: 38.70%; top: 56.36%;" data-title="玛尼的农场"
+                    data-text="获得财富和八卦的地方。住着玛尼贾斯和侄子谢恩,玛尼阿姨人很好,补到看上614啥" aria-label="玛尼的农场">
+                </button>
+
+                <!-- =========================
+             点位 4：沙漠巴士
+        ========================== -->
+                <button class="map-hotspot" style="left: 47.18%; top: 34.42%;" data-title="沙漠巴士"
+                    data-text="算是让潘姆慢慢有活干的地方。沙漠比小镇好玩。" aria-label="沙漠巴士">
+                </button>
+                  <!-- =========================
+             点位 5：莉亚的小屋
+        ========================== -->
+                <button class="map-hotspot" style="left: 42.19%; top: 63.28%;" data-title="莉亚的小屋"
+                    data-text="和乔迪一直没分清,是一个很个性的画家,我跟她不熟" aria-label="莉亚的小屋">
+                </button>
+                <!-- =========================
+             点位 6：帽子工位
+        ========================== -->
+                <button class="map-hotspot" style="left: 23.81%; top: 80.88%;" data-title="帽子工位"
+                    data-text="卖好看帽子的地方，我的蝴蝶结是那里进货的" aria-label="帽子工位">
+                </button>
+                 <!-- =========================
+             点位 7：乔迪一家
+        ========================== -->
+                <button class="map-hotspot" style="left: 54.99%; top: 59.24%;" data-title="乔迪一家"
+                    data-text="乔迪一家住着乔迪的两个小孩,第二年可以看到她的丈夫回归,然后在大半夜的时候突然出现在门口随机吓死一个人.乔迪是一个很负责但是很累的妈妈和凯瑟琳不一样,她一直很累" aria-label="乔迪一家">
+                </button>
+                 
+                <!-- =========================
+             点位 8：双子星姐妹住所
+        ========================== -->
+                <button class="map-hotspot" style="left: 57.82%; top: 60.33%;" data-title="双子星姐妹住所"
+                    data-text="是e人艾米丽和mean girl海莉住的地方,严重该怀疑海莉是不是有发国血统,我送她的很多东西她都不喜欢,很会抱怨。艾米丽人就很好会帮我挑穿搭，但是不幸的是被克林顿看上了,谁被他看上我都会以同情的目光看着她。" aria-label="双子星姐妹住所">
+                </button>
+                <!-- =========================
+             点位 9：艾芙琳奶奶的家
+        ========================== -->
+                <button class="map-hotspot" style="left: 69.05%; top: 51.27%;" data-title="艾芙琳奶奶的家"
+                    data-text="艾芙琳奶奶很温柔,很想看她年轻的时候的样子,而且还很勇猛,毕竟地下100层也有她掉落的眼睛.他老公乔治我蠢爱屋及乌,熟了之后也不会冷脸了。他家小孩亚历克斯其实最惨,家庭的温暖扛在了艾芙琳奶奶的肩上." aria-label="艾芙琳奶奶的家">
+                </button>
+                  <!-- =========================
+             点位 10：刘易斯办公室
+        ========================== -->
+                <button class="map-hotspot" style="left: 67.05%; top: 63.31%;" data-title="刘易斯办公室"
+                    data-text="抠门小老头，而且还让玛尼当老姑娘，坏。刘易斯名言，周末大家都放假了只有我一周七天都在上班" aria-label="刘易斯办公室">
+                </button>
+                <!-- =========================
+             点位 11：星之果实酒吧
+        ========================== -->
+                <button class="map-hotspot" style="left: 64.36%; top: 54.82%;" data-title="星之果实酒吧"
+                    data-text="镇上唯二厨师格斯住的地方，为啥说唯二，因为我也会做菜。" aria-label="星之果实酒吧">
+                </button>
+                 <!-- =========================
+             点位 12：哈维诊所
+        ========================== -->
+                <button class="map-hotspot" style="left: 60.80%; top: 47.00%;" data-title="哈维诊所"
+                    data-text="神医妙手回春，进去一块肉出来一个人，且劫富济贫，我富拿一万，我穷拿一块。" aria-label="哈维诊所">
+                </button>
+                <!-- =========================
+             点位 13：皮埃尔商店
+        ========================== -->
+                <button class="map-hotspot" style="left: 64.16%; top: 48.34%;" data-title="皮埃尔商店"
+                    data-text="不知道凯瑟琳看上他啥，奸商一个，凯瑟琳跟我都比他强。" aria-label="皮埃尔商店">
+                </button>
+                 <!-- =========================
+             点位 14：jojo商店
+        ========================== -->
+                <button class="map-hotspot" style="left: 79.63%; top: 47.72%;" data-title="jojo商店"
+                    data-text="打乱了皮埃尔一人独霸垄断市场的计划。" aria-label="jojo商店">
+                </button>
+                 <!-- =========================
+             点位 15：铁匠克林顿的小屋
+        ========================== -->
+                <button class="map-hotspot" style="left: 77.64%; top: 58.06%;" data-title="铁匠克林顿的小屋"
+                    data-text="偷吃石墩子了吧，到底是满足谁把他可攻略了？" aria-label="铁匠克林顿的小屋">
+                </button>
+                <!-- =========================
+             点位 16：图书馆兼博物馆
+        ========================== -->
+                <button class="map-hotspot" style="left: 80.63%; top: 63.16%;" data-title="图书馆兼博物馆"
+                    data-text="可以在这里邂逅潘妮。" aria-label="图书馆兼博物馆">
+                </button>
+                 <!-- =========================
+             点位 17：潘妮的房车屋
+        ========================== -->
+                <button class="map-hotspot" style="left: 71.94%; top: 53.90%;" data-title="潘妮的房车屋"
+                    data-text="我最最最最最最最爱的潘妮小姐，很温柔的宝宝，就住在这里，很温柔也很敏感，现在是我女朋友啦，对的，没有刻意炫耀的意思，你咋知道我追到潘妮了。" aria-label="潘妮的房车屋">
+                </button>
+                 <!-- =========================
+             点位 18：威廉的秘密小屋
+        ========================== -->
+                <button class="map-hotspot" style="left: 72.14%; top: 89.55%;" data-title="威廉的秘密小屋"
+                    data-text="反正修船的东西和钱都我出，你的意思是，我开船还要另付钱？" aria-label="威廉的秘密小屋">
+                </button>
+                
+                 <!-- =========================
+             点位 20：艾欧利特云游诗人的住所
+        ========================== -->
+                <button class="map-hotspot" style="left: 75.24%; top: 79.98%;" data-title="艾欧利特云游诗人的住所"
+                    data-text="跟莉亚应该很有话聊" aria-label="艾欧利特云游诗人的住所">
+                </button>
+                 <!-- =========================
+             点位 21：鹈鹕镇村委会
+        ========================== -->
+                <button class="map-hotspot" style="left: 65.46%; top: 33.18%;" data-title="鹈鹕镇村委会"
+                    data-text="有可爱的祝尼魔" aria-label="鹈鹕镇村委会">
+                </button>
+                 <!-- =========================
+             点位 22：罗宾一家
+        ========================== -->
+                <button class="map-hotspot" style="left: 61.56%; top: 21.30%;" data-title="罗宾一家"
+                    data-text="罗宾是一个孔武有力的女人，喜欢她，不喜欢她老公，她两个孩子我都喜欢，玛鲁是一个典型理科女跟他爸一样，483也是理工男，是在星露谷中排在哈维医生之前的第一帅男子" aria-label="罗宾一家">
+                </button>
+                <!-- =========================
+             点位 23：莱纳斯的家
+        ========================== -->
+                <button class="map-hotspot" style="left: 66.75%; top: 17.13%;" data-title="莱纳斯的家"
+                    data-text="莱纳斯是一个很有个性的小老头，我还挺喜欢他的，经常救助我，虽然最开始他脾气有点怪，但是他人真的很好。" aria-label="莱纳斯的家">
+                </button>
+                 <!-- =========================
+             点位 24：矿洞
+        ========================== -->
+                <button class="map-hotspot" style="left: 71.25%; top: 17.29%;" data-title="矿洞"
+                    data-text="要致富先掏洞" aria-label="矿洞">
+                </button>
+                <!-- =========================
+             点位 25：冒险者工会
+        ========================== -->
+                <button class="map-hotspot" style="left: 77.94%; top: 18.06%;" data-title="冒险者工会"
+                    data-text="马龙叔一看就是年轻时候很帅，不知道玛尼看上刘易斯啥" aria-label="冒险者工会">
+                </button>
+                <!-- =========================
+             点位 26：浴室
+        ========================== -->
+                <button class="map-hotspot" style="left: 53.17%; top: 12.35%;" data-title="浴室"
+                    data-text="其实不论男女，只要硬闯，你可男可女" aria-label="浴室">
+                </button>
+
+
+
+                <!-- =========================
+             临时点位预览
+             作用：
+             点击地图空白处后，会显示你刚刚点击的位置
+             方便你看新点位是否准确
+        ========================== -->
+                <div class="preview-hotspot" id="previewHotspot"></div>
+
+                <!-- =========================
+             坐标显示器
+             作用：
+             鼠标移动到地图上时，实时显示 left/top 百分比
+        ========================== -->
+                <div class="map-coordinate-panel" id="mapCoordinatePanel">
+                    left: 0%; top: 0%;
+                </div>
+            </div>
+
+        <!-- =========================
+             地图下方信息区域
+             作用：
+             1. 左边显示点位设置说明
+             2. 右边显示当前选中地点介绍
+             3. 对应图片里地图下方两个信息框
+        ========================== -->
+        <div class="map-bottom-panel">
+
+                <div class="map-help-card">
+                    <p class="info-label">TUTORIAL</p>
+ <h2>地图使用教程</h2>
+
+                    <p>
+                        把鼠标移到地图上，左下角会显示当前坐标。
+                        点击地图空白处后，坐标会自动复制。
+                    </p>
+
+                    <p>
+                        然后把这段复制到地图点位按钮的
+                        <strong>style</strong>
+                        里面即可。
+                    </p>
+                </div>
+
+                <div class="map-info-card" id="mapInfoCard">
+                    <p class="info-label">Selected Location</p>
+                    <h2 id="mapInfoTitle">点击地图点位</h2>
+                    <p id="mapInfoText">
+                        这里会显示地点名称和介绍。你也可以点击地图空白处复制新点位坐标。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================
+       地点弹窗
+       作用：
+       点击地图点位后弹出详细介绍
+  ========================== -->
+    <div class="map-modal-mask" id="mapModalMask">
+        <div class="map-modal-box">
+            <button class="map-modal-close" id="mapModalClose" type="button">×</button>
+
+            <p class="modal-small-title">Location</p>
+            <h2 id="mapModalTitle">地点名称</h2>
+            <p id="mapModalText">地点介绍</p>
+        </div>
+    </div>
+
+    <!-- =========================
+       JS 引入区域
+       作用：引入地图交互逻辑
+  ========================== -->
+    <script src="js/map.js"></script>
+</body>
+
+</html>
+
+

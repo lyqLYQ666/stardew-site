@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星露谷 - 玩家介绍</title>
+
+    <!-- 
+    如果你原来的首页 / 地图页面已经引入了通用 CSS，
+    可以继续在这里引入，比如 opening.css、home.css 等。
+    注意：这里不改你原来的命名。
+  -->
+    <link rel="stylesheet" href="./css/player.css" />
+</head>
+
+<body>
+    <!-- =========================================================
+    playHeader：顶部导航预留区域
+    说明：
+    1. 你的顶部导航已经在之前页面写好了，这里不重新搭建。
+    2. 如果你的导航是 fixed 定位，这个区域用于撑开高度。
+    3. 高度可在 play.css 里面修改 --play-header-height。
+  ========================================================== -->
+<!-- =========================
+     顶部导航栏
+     作用：
+     和 home.html 顶部保持一模一样
+     不要改 class 名，否则样式会变
+========================= -->
+
+
+<!-- =========================
+       顶部导航栏
+       所有页面共用
+  ========================= -->
+<header class="top-header">
+
+    <!-- AI：这里替换顶部背景图 -->
+    <div class="top-header-bg"></div>
+
+    <div class="header-inner">
+
+        <!-- 左侧 logo -->
+        <a href="index.html" class="site-logo" id="returnOpening">
+            星露谷
+        </a>
+
+        <!-- 中间人物头像 -->
+        <div class="header-character">
+
+            <!-- AI：这里替换人物头像 -->
+            <img src="assets/images/character-top.png" alt="人物头像">
+        </div>
+
+        <!-- 右侧导航 -->
+        <nav class="top-nav">
+            <a href="index.html">首页</a>
+            <a href="player.html">玩家介绍</a>
+            <a href="map.html">交互地图</a>
+        </nav>
+
+    </div>
+</header>
+
+    
+    <!-- =========================================================
+    playOpening：开头幕布预留区域
+    说明：
+    1. 图片红字说“这里是开头幕布，不用你写”。
+    2. 所以这里仅保留位置。
+    3. 你可以把之前已经写好的 opening 幕布组件放进这里。
+    4. 下方主体会从这里自然过渡到淡蓝色背景。
+  ========================================================== -->
+<section class="playOpening-slot" aria-label="开头幕布图片区域">
+    <img class="playOpening-image" src="./assets/images/player/play-opening.png" alt="星露谷玩家页开头幕布" />
+</section>
+
+    <!-- =========================================================
+    playPage：玩家页面主体
+    背景是图片形式存在：assets/play/play-page-bg.png
+  ========================================================== -->
+    <main class="playPage">
+
+        <!-- =======================================================
+      playProfile：玩家档案区域
+      对应图片里的玩家名称、备注、特长、最爱的东西、挚爱区域
+    ======================================================== -->
+        <section class="playProfile" aria-labelledby="playProfile-title">
+            <div class="playProfile-card">
+
+                <!-- 玩家档案背景框图片 -->
+                <img class="playProfile-cardImage" src="./assets/images/player/playbk.png" alt="" aria-hidden="true" />
+
+                <div class="playProfile-content">
+                    <!-- 左侧人物大图 -->
+                    <div class="playProfile-avatarWrap">
+                        <img class="playProfile-avatar" src="./assets/images/player/profile-avatar.png" alt="玩家图片" />
+                    </div>
+
+                    <!-- 右侧文字信息 -->
+                    <div class="playProfile-info">
+                        <h1 id="playProfile-title" class="playProfile-name">
+                            玩家名称：丞相
+                        </h1>
+
+                        <p class="playProfile-note">
+                            注：这座小镇是我统领的城市，我修的大巴，我修的船去的姜岛。
+                            我挟刘易斯以令诸侯。没我星露谷得散。
+                        </p>
+
+                        <!-- 特长区域 -->
+                        <div class="playProfile-row playProfile-skillRow">
+                            <span class="playProfile-label">特长：</span>
+
+                        <div class="playProfile-skillIcons playProfile-skillIcons--single">
+                            <img src="./assets/images/player/skill-all.png" alt="特长图" class="playProfile-skillSingleImage">
+                        </div>
+
+                            <span class="playProfile-skillText">钓鱼十级选手</span>
+                        </div>
+
+                        <!-- 最爱的东西区域 -->
+                        <div class="playProfile-row playProfile-loveRow">
+                            <span class="playProfile-label">最爱的东西：</span>
+
+                            <div class="playProfile-loveIcons" aria-label="最爱的东西">
+                            <img src="./assets/images/player/love-all.png" alt="最爱的东西" class="playProfile-loveSingleImage" />
+                            </div>
+                        </div>
+
+                        <!-- 挚爱区域 -->
+                        <div class="playProfile-row playProfile-partnerRow">
+                            <span class="playProfile-label">挚爱：</span>
+
+                            <img class="playProfile-partnerAvatar" src="./assets/images/player/penny-avatar.png" alt="潘妮头像" />
+
+                            <!-- 
+                字体替换标注：
+                这里的“潘妮”文字后期可以换成你喜欢的字体。
+                动画效果在 play.css 的 playProfile-partnerName 里控制。
+              -->
+                            <strong class="playProfile-partnerName">潘妮</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+      playAchievement：玩家成就墙区域
+      要求：
+      1. 左边三张成就图。
+      2. 鼠标移动到哪张，哪张浮起来。
+      3. 被选中的图有淡黄色背景框。
+      4. 点击图片可打开全屏预览。
+      5. 点击空白处退出全屏预览。
+    ======================================================== -->
+        <section class="playAchievement" aria-labelledby="playAchievement-title">
+            <h2 id="playAchievement-title" class="playSection-title">
+                玩家成就墙
+            </h2>
+
+            <div class="playAchievement-layout">
+                <div class="playAchievement-gallery" aria-label="成就图片列表">
+                    <button class="playAchievement-card is-active" type="button" data-play-achievement-card
+                        data-full-image="./assets/images/player/achievement-01.png" aria-label="查看成就图片 1">
+                        <img src="./assets/images/player/achievement-01.jpg" alt="成就图片 1" />
+                    </button>
+
+                    <button class="playAchievement-card" type="button" data-play-achievement-card
+                        data-full-image="./assets/images/player/achievement-02.png" aria-label="查看成就图片 2">
+                        <img src="./assets/images/player/achievement-02.jpg" alt="成就图片 2" />
+                    </button>
+
+                    <button class="playAchievement-card" type="button" data-play-achievement-card
+                        data-full-image="./assets/images/player/achievement-03.png" aria-label="查看成就图片 3">
+                        <img src="./assets/images/player/achievement-03.jpg" alt="成就图片 3" />
+                    </button>
+                </div>
+
+                <div class="playAchievement-characterWrap">
+                    <img class="playAchievement-character" src="./assets/images/player/achievement-character.png" alt="玩家像素角色" />
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+      playMessage：可保存留言墙区域
+      要求：
+      1. 浏览网页的人可以在这里写字打字。
+      2. 点击保存。
+      3. 保存到浏览器让用户选择的位置。
+      4. 同时保存在 localStorage，刷新后还能看到最近留言。
+    ======================================================== -->
+    <section class="playMessage" aria-labelledby="playMessage-title">
+        <h2 id="playMessage-title" class="playSection-title">
+            可保存留言墙
+        </h2>
+    
+        <div class="playMessage-board">
+            <!-- 留言墙背景图：这张图本身就当留言板，不要拉伸变形 -->
+            <img class="playMessage-boardImage" src="./assets/images/player/message-board-bg.png" alt="" aria-hidden="true" />
+    
+            <div class="playMessage-content">
+                <textarea id="playMessage-textarea" class="playMessage-textarea" maxlength="300"
+                    placeholder="在这里写下想对丞相说的话吧……" data-play-message-textarea></textarea>
+    
+            <div class="playMessage-tools">
+                <!-- 0 / 300 字数统计：用 transform 单独移动 -->
+                <span class="playMessage-count" data-play-message-count>
+                    0 / 300
+                </span>
+            
+                <!-- 保存按钮外壳：负责整体上下左右移动 -->
+                <div class="playMessage-saveMoveBox">
+                    <!-- 保存按钮本体：负责背景图、字体、hover、active 特效 -->
+                    <button class="playMessage-saveButton" type="button" data-play-message-save>
+                        <span class="playMessage-saveText">保存</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 提示文字：写完留言后，点击保存。用 transform 单独移动 -->
+            <p class="playMessage-status" data-play-message-status>
+                写完留言后，点击保存。可以保存到你的电脑里哟。
+            </p>
+
+            </div>
+        </div>
+    
+        <div class="playMessage-history" aria-label="最近保存的留言">
+            <h3 class="playMessage-historyTitle">最近留言</h3>
+            <ul class="playMessage-historyList" data-play-message-history></ul>
+        </div>
+    </section>
+
+
+        <!-- =======================================================
+      playLike：礼貌求赞区域
+      要求：
+      1. 浏览者可以点击赞。
+      2. 累计点赞。
+      3. 每次浏览都可以点。
+      4. 赞的数量显示在赞图标下面。
+    ======================================================== -->
+        <section class="playLike" aria-labelledby="playLike-title">
+            <div class="playLike-layout">
+                <img class="playLike-leftImage" src="./assets/images/player/like-left-character.png" alt="角色头像" />
+
+                <div class="playLike-center">
+                    <button class="playLike-button" type="button" data-play-like-button aria-label="点赞">
+                        <img class="playLike-icon" src="./assets/images/player/dz.png" alt="点赞图标" />
+                    </button>
+
+                    <strong class="playLike-count" data-play-like-count>
+                        0
+                    </strong>
+                </div>
+
+                <img class="playLike-rightImage" src="./assets/images/player/like-right-character.png" alt="开心角色" />
+            </div>
+
+            <h2 id="playLike-title" class="playLike-title">
+                礼貌求赞，不给让我老婆揍你
+            </h2>
+
+            <p class="playLike-desc">
+                点击中间的赞图标即可点赞，下面会显示大家一共点了多少次赞。
+            </p>
+        </section>
+
+        <!-- =======================================================
+      playBottom：底部淡蓝过渡 + 山脉背景图
+      要求：
+      图片红字说这里下面渐变成上面的淡蓝色背景。
+    ======================================================== -->
+        <section class="playBottom" aria-label="底部风景区域">
+            <img class="playBottom-image" src="./assets/images/player/bottom-mountain.png" alt="星露谷山脉背景" />
+        </section>
+    </main>
+
+    <!-- 成就全屏预览弹窗 -->
+    <div class="playAchievement-modal" data-play-achievement-modal aria-hidden="true">
+        <button class="playAchievement-modalClose" type="button" data-play-achievement-close aria-label="关闭成就预览">
+            ×
+        </button>
+
+        <img class="playAchievement-modalImage" src="./assets/play/achievement-full-01.png" alt="成就大图预览"
+            data-play-achievement-modal-image />
+    </div>
+
+    <script src="./js/player.js"></script>
+</body>
+
+</html>

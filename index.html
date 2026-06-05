@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>星露谷</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/opening.css">
+  <link rel="stylesheet" href="css/home.css">
+
+</head>
+<body>
+  <!-- =========================
+       开幕式区域
+       作用：
+       1. 网站一打开先显示这一层
+       2. 第一次点击：图片消失，出现星空 + 中文大标题
+       3. 第二次点击：进入正式网页内容
+  ========================= -->
+  <section class="opening" id="opening">
+    <!-- 开幕图片区域 -->
+    <div class="opening-image-wrap" id="openingImageWrap">
+      <img src="assets/images/stardew-opening.png" alt="星露谷开幕图" class="opening-image" />
+    </div>
+  
+    <!-- 星空背景层
+         第一次点击后会慢慢显示出来 -->
+    <div class="opening-night" id="openingNight"></div>
+  
+    <!-- 中间文字区域 -->
+    <div class="opening-content">
+      <h1 class="opening-title" id="openingTitle">
+        欢迎来到<br />
+        星露谷
+      </h1>
+  
+      <p class="opening-subtitle" id="openingSubtitle">
+        再次点击任意位置进入主页
+      </p>
+    </div>
+  
+    <!-- 底部拉环按钮
+         第一次点击后会消失 -->
+    <button class="pull-ring" id="pullRing" type="button">
+      <span class="ring-circle"></span>
+      <span class="ring-text" id="ringText">start your trip</span>
+    </button>
+  </section>
+
+<!-- =========================
+     正式主页开始
+========================= -->
+<main class="home-page">
+
+  <!-- =========================
+       顶部导航栏
+       所有页面共用
+  ========================= -->
+  <header class="top-header">
+
+    <!-- AI：这里替换顶部背景图 -->
+    <div class="top-header-bg"></div>
+
+    <div class="header-inner">
+
+      <!-- 左侧 logo -->
+      <a href="index.html" class="site-logo" id="returnOpening">
+        星露谷
+      </a>
+
+      <!-- 中间人物头像 -->
+      <div class="header-character">
+
+        <!-- AI：这里替换人物头像 -->
+        <img src="assets/images/character-top.png" alt="人物头像">
+      </div>
+
+      <!-- 右侧导航 -->
+      <nav class="top-nav">
+        <a href="index.html">首页</a>
+        <a href="player.html">玩家介绍</a>
+        <a href="map.html">交互地图</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =========================
+       中间翻页滑块区域
+  ========================= -->
+  <section class="slider-section">
+
+    <!-- 左箭头 -->
+    <button class="slider-arrow left" id="slidePrev">
+      
+    </button>
+
+    <!-- 滑块窗口 -->
+    <div class="slider-window">
+
+      <!-- 滑块轨道 -->
+      <div class="slider-track" id="sliderTrack">
+
+        <!-- =========================
+             滑块1
+        ========================= -->
+        <article class="slide-card">
+
+          <!-- AI：这里替换滑块图片1 -->
+          <img src="assets/images/slide1.jpg" alt="滑块图片1" class="slide-image">
+
+        </article>
+
+        <!-- =========================
+             滑块2
+        ========================= -->
+        <article class="slide-card">
+
+          <!-- AI：这里替换滑块图片2 -->
+          <img src="assets/images/slide2.jpg" alt="滑块图片2" class="slide-image">
+
+        </article>
+
+        <!-- =========================
+             滑块3
+        ========================= -->
+        <article class="slide-card">
+
+          <!-- AI：这里替换滑块图片3 -->
+          <img src="assets/images/slide3.jpg" alt="滑块图片3" class="slide-image">
+
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 右箭头 -->
+    <button class="slider-arrow right" id="slideNext">
+      
+    </button>
+
+  </section>
+
+  <!-- =========================
+       首页 footer
+       只有首页有
+  ========================= -->
+  <footer class="home-footer">
+
+    <!-- AI：这里替换 footer 背景图 -->
+    <div class="footer-bg"></div>
+
+    <div class="footer-content">
+
+      <h2>welcome to stardew valley</h2>
+
+      <p class="footer-author">
+        大仙出品 · ginny
+      </p>
+
+      <p class="footer-support">
+        支持二创，欢迎二创
+      </p>
+
+      <p class="footer-contact">
+        如有问题可联系 2371496305@qq.com,虽然本来就是ai帮我搭的,有bug到时候我就去g老师那里摇人
+      </p>
+
+      <p class="footer-note">
+       如果有空,这个网站后续还会继续更新
+      </p>
+
+    </div>
+
+  </footer>
+
+</main>
+
+
+<!-- 开幕动画 -->
+<script src="js/opening.js"></script>
+
+<!-- 首页滑块 -->
+<script src="js/slider.js"></script>
+
+</body>
+
+</html>

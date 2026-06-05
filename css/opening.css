@@ -1,0 +1,516 @@
+/* =========================
+   自定义字体：DotDot 点阵体
+   作用：
+   1. 给开幕式标题使用
+   2. 给底部 start your trip 使用
+   文件位置：
+   assets/fonts/dotdot.ttf
+
+   注意：
+   如果字体不生效，优先检查文件路径：
+   星露谷网站/assets/fonts/dotdot.ttf
+========================= */
+@font-face {
+  font-family: "DotDot";
+  src: url("../assets/fonts/dotdot.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================
+   开幕式最外层容器
+   作用：
+   1. 固定盖在整个网页上方
+   2. 没进入主页前，一直显示这一层
+   3. 第二次点击后由 JS 添加 .hide，让它消失
+========================= */
+.opening {
+  position: fixed; /* 固定在屏幕上 */
+  inset: 0; /* top / right / bottom / left 全部为 0，铺满屏幕 */
+  z-index: 9999; /* 层级最高，盖住正式网页 */
+  overflow: hidden;
+  cursor: pointer;
+
+  /* 初始背景：蓝天渐变，防止图片两边出现透明空白 */
+  background: linear-gradient(
+    to bottom,
+    #4eb7f2 0%,
+    #7fd0fb 45%,
+    #f4c66d 100%
+  );
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 1s ease,
+    visibility 1s ease,
+    background 1.2s ease;
+}
+
+/* =========================
+   开幕图片包裹层
+   作用：
+   1. 放开幕式第一张 Stardew Valley 图片
+   2. 让图片完整显示
+   3. 第一次点击后，这一层会渐隐消失
+========================= */
+.opening-image-wrap {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center; /* 图片垂直居中 */
+  justify-content: center; /* 图片水平居中 */
+
+  padding: 20px;
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease,
+    filter 1.2s ease;
+}
+
+/* =========================
+   开幕图片本体
+   作用：
+   1. 图片完整显示，不裁切
+   2. 自动适配电脑屏幕
+   3. 你以后换图，只需要改 index.html 里的 img src
+========================= */
+.opening-image {
+  max-width: 100%;
+  max-height: 100%;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain; /* 关键：完整显示图片，不裁切 */
+  display: block;
+
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.25));
+}
+
+/* =========================
+   星空背景层
+   作用：
+   1. 初始看不到
+   2. 第一次点击后慢慢出现
+   3. 作为“欢迎来到星露谷”出现时的背景
+========================= */
+.opening-night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+
+  transition: opacity 1.2s ease;
+
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 25% 32%, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 38% 14%, rgba(255, 255, 255, 0.85) 0 2px, transparent 3px),
+    radial-gradient(circle at 52% 26%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 65% 16%, rgba(255, 255, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 34%, rgba(255, 255, 255, 0.8) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 18% 56%, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 30% 68%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 44% 58%, rgba(255, 255, 255, 0.75) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 58% 70%, rgba(255, 255, 255, 0.88) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 62%, rgba(255, 255, 255, 0.84) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 54%, rgba(255, 255, 255, 0.92) 0 2px, transparent 3px),
+    linear-gradient(to bottom, #11152a 0%, #05070f 60%, #000000 100%);
+}
+
+/* =========================
+   中间内容区域
+   作用：
+   1. 放“欢迎来到星露谷”
+   2. 放“再次点击任意位置进入主页”
+========================= */
+.opening-content {
+    position: absolute;
+    /* 改成绝对定位，直接铺满整个 opening */
+    inset: 0;
+    /* 铺满整个屏幕 */
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 左右居中 */
+    justify-content: center;
+    /* 上下居中 */
+
+    width: 100%;
+    height: 100%;
+
+    text-align: center;
+    padding: 0;
+    /* 去掉原来的大 padding，不然视觉中心会偏上 */
+}
+/* =========================
+   欢迎标题
+   作用：
+   1. 第一次点击前隐藏
+   2. 第一次点击后显示
+   3. 有放大弹出 + 忽大忽小动画
+
+   想改标题大小：
+   改 font-size
+
+   想改字间距：
+   改 letter-spacing
+
+   想改发光颜色：
+   改 text-shadow
+========================= */
+.opening-title {
+    font-family: "DotDot", "Microsoft YaHei", sans-serif;
+
+    opacity: 0;
+    transform: scale(0.6);
+
+    letter-spacing: 14px;
+    line-height: 1.25;
+
+    max-width: 860px;
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+    /* 去掉内边距，避免视觉中心偏移 */
+
+    font-size: clamp(80px, 8.2vw, 160px);
+    font-weight: 400;
+
+    color: #ffd84a;
+    -webkit-text-fill-color: #ffd84a;
+    -webkit-text-stroke: 1.5px #7b3e0c;
+
+    text-shadow:
+        3px 3px 0 #9a5517,
+        6px 6px 0 #4f2608,
+        0 0 14px rgba(255, 230, 90, 0.85),
+        0 0 28px rgba(255, 214, 74, 0.55);
+
+    text-align: center;
+    user-select: none;
+    pointer-events: none;
+}
+.opening-subtitle {
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    /* 控制离底部的距离，数字越大越往上 */
+    transform: translateX(-50%);
+
+    opacity: 0;
+
+    width: auto;
+    max-width: calc(100% - 40px);
+    /* 防止小屏幕被裁切 */
+    text-align: center;
+    white-space: nowrap;
+    /* 一行显示 */
+
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.75),
+        0 0 18px rgba(120, 180, 255, 0.55);
+
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+/* =========================
+   底部开始按钮整体
+   作用：
+   1. 这是原来的“拉开帷幕”按钮区域
+   2. 现在去掉外面的胶囊框
+   3. 只保留文字按钮效果
+   4. 位置和大小尽量保持原来的按钮位置
+
+   想改上下位置：
+   改 bottom
+
+   想改占位宽度：
+   改 width
+
+   想改占位高度：
+   改 height
+========================= */
+.pull-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  z-index: 4;
+
+  width: min(430px, 84vw);
+  height: 76px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 去掉原来的胶囊框 */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 0;
+  margin: 0;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* =========================
+   原来左边的小圆环
+   作用：
+   现在不要这个圆环，所以隐藏
+========================= */
+.ring-circle {
+  display: none;
+}
+
+/* =========================
+   start your trip 文字
+   作用：
+   1. 显示底部开始文字
+   2. 文字内容通过 ::after 写死为 start your trip
+   3. 即使 HTML 里面还是“点击拉开帷幕”，页面上也会显示 start your trip
+   4. 字体、颜色、发光效果和欢迎标题统一
+
+   想改文字大小：
+   改 .ring-text::after 里面的 font-size
+
+   想改文字内容：
+   改 content: "start your trip";
+========================= */
+.ring-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 隐藏 HTML 原本的文字 */
+  font-size: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  white-space: nowrap;
+}
+
+/* 真正显示出来的底部文字 */
+.ring-text::after {
+  content: "start your trip";
+
+  display: inline-block;
+
+  font-family: "DotDot", "Microsoft YaHei", sans-serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1;
+
+  letter-spacing: 2px;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #fefefe;
+  -webkit-text-stroke: 1px #7b3e0c;
+
+  text-shadow:
+    2px 2px 0 #9a5517,
+    4px 4px 0 #4f2608,
+    0 0 12px oklch(92.05% 0.1577 99.104 / 0.85),
+    0 0 24px rgba(255, 214, 74, 0.55);
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* =========================
+   鼠标悬停 start your trip
+   作用：
+   鼠标放上去时稍微放大一点
+========================= */
+.pull-ring:hover .ring-text::after {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+/* =========================
+   鼠标按下 start your trip
+   作用：
+   点击时稍微缩小，增加按压感
+========================= */
+.pull-ring:active .ring-text::after {
+  transform: scale(0.96);
+}
+
+/* =========================
+   第一次点击后的状态
+   作用：
+   1. 图片消失
+   2. 星空出现
+   3. 标题出现并居中动态放大缩小
+   4. start your trip 消失
+========================= */
+.opening.stage-title {
+  background: linear-gradient(to bottom, #11152a 0%, #05070f 65%, #000000 100%);
+}
+
+.opening.stage-title .opening-image-wrap {
+  opacity: 0;
+  transform: scale(1.08);
+  filter: blur(4px);
+}
+
+.opening.stage-title .opening-night {
+  opacity: 1;
+}
+
+.opening.stage-title .opening-title {
+  opacity: 1;
+
+  animation:
+    titlePop 0.9s cubic-bezier(.18, .89, .32, 1.28) forwards,
+    titlePulse 2.2s ease-in-out 0.95s infinite;
+}
+
+.opening.stage-title .opening-subtitle {
+  opacity: 1;
+}
+
+.opening.stage-title .pull-ring {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(30px);
+}
+
+/* =========================
+   最终隐藏开幕层
+   作用：
+   第二次点击后整个封面消失
+========================= */
+.opening.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================
+   动画1：标题弹出
+   作用：
+   第一次点击后，“欢迎来到星露谷”弹出来
+========================= */
+@keyframes titlePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   动画2：标题忽大忽小
+   作用：
+   让“欢迎来到星露谷”有动态呼吸感
+========================= */
+@keyframes titlePulse {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.06);
+  }
+
+  50% {
+    transform: scale(0.98);
+  }
+
+  75% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   手机 / 小屏幕适配
+   作用：
+   屏幕变窄时，标题和底部文字自动变小
+========================= */
+@media (max-width: 768px) {
+  .opening-image-wrap {
+    padding: 12px;
+  }
+
+  .opening-content {
+    padding: 70px 18px;
+  }
+
+  .opening-title {
+    font-size: clamp(46px, 14vw, 82px);
+    letter-spacing: 4px;
+    line-height: 1.25;
+
+    -webkit-text-stroke: 1.2px #7b3e0c;
+
+    text-shadow:
+      2px 2px 0 #9a5517,
+      4px 4px 0 #4f2608,
+      0 0 12px rgba(255, 230, 90, 0.85);
+  }
+
+ .opening-title {
+     font-size: clamp(46px, 14vw, 82px);
+     letter-spacing: 4px;
+     line-height: 1.2;
+     max-width: 92%;
+     padding: 0;
+
+     -webkit-text-stroke: 1.2px #7b3e0c;
+
+     text-shadow:
+         2px 2px 0 #9a5517,
+         4px 4px 0 #4f2608,
+         0 0 12px rgba(255, 230, 90, 0.85);
+ }
+
+ .opening-subtitle {
+     bottom: 32px;
+     /* 手机上离底部近一点，但不截掉 */
+     max-width: calc(100% - 24px);
+     font-size: 16px;
+     white-space: normal;
+     /* 手机上可以自动换行 */
+     line-height: 1.5;
+ }
+}
